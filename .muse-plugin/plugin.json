@@ -19,20 +19,8 @@
         "path": "skills/diagnosing-superpowers/SKILL.md"
       },
       {
-        "id": "dispatching-parallel-agents",
-        "path": "skills/dispatching-parallel-agents/SKILL.md"
-      },
-      {
-        "id": "executing-plans",
-        "path": "skills/executing-plans/SKILL.md"
-      },
-      {
         "id": "finishing-a-development-branch",
         "path": "skills/finishing-a-development-branch/SKILL.md"
-      },
-      {
-        "id": "receiving-code-review",
-        "path": "skills/receiving-code-review/SKILL.md"
       },
       {
         "id": "requesting-code-review",

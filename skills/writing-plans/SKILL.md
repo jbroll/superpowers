@@ -212,5 +212,3 @@ After saving the plan, announce it and proceed directly to execution. Do not ask
 **"Plan complete and saved to `docs/superpowers/plans/<filename>.md`. Executing with subagent-driven development."**
 
 - **REQUIRED SUB-SKILL:** Use superpowers:subagent-driven-development
-
-Use superpowers:executing-plans only when subagents are genuinely unavailable in the harness, and say so when falling back.

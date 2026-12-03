@@ -41,6 +41,8 @@ Use for ANY technical issue:
 - You're in a hurry (rushing guarantees rework)
 - Manager wants it fixed NOW (systematic is faster than thrashing)
 
+**Several failures with unrelated causes** (different test files, different subsystems): give each its own subagent, running this process on one failure with an explicit `model`, and dispatch them in one response. When they return, check whether any two edited the same code, then run the full suite. Failures that might share a cause stay with one investigator.
+
 ## The Four Phases
 
 You MUST complete each phase before proceeding to the next.

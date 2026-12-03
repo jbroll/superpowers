@@ -313,7 +313,7 @@ Restart any active Muse sessions after installing so the `SessionStart` hook tak
 
 3. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks (2-5 minutes each). Every task has exact file paths, complete code, verification steps.
 
-4. **subagent-driven-development** or **executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).
+4. **subagent-driven-development** - Activates with plan. Dispatches a fresh subagent per task with a review after each, then one review of the whole branch.
 
 5. **test-driven-development** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.
 
@@ -352,10 +352,7 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 **Collaboration** 
 - **brainstorming** - Drawing out intent before building
 - **writing-plans** - Detailed implementation plans
-- **executing-plans** - Inline plan execution: one context, one final review
-- **dispatching-parallel-agents** - Concurrent subagent workflows
 - **requesting-code-review** - Pre-review checklist
-- **receiving-code-review** - Responding to feedback
 - **using-git-worktrees** - Parallel development branches
 - **finishing-a-development-branch** - Merge/PR decision workflow
 - **subagent-driven-development** - Fast iteration with two-stage review (spec compliance, then code quality)
@@ -402,7 +399,11 @@ inheriting the (usually most-expensive) session model:
   (`haiku` = mechanical/complete-spec, `sonnet` = integration/judgment (the floor),
   `opus` = design/subtle-correctness/security/final-review).
 - `subagent-driven-development` — honors the plan's per-task `Model:` when dispatching each implementer.
-- `dispatching-parallel-agents` — the same rubric + "pass `model` explicitly" for ad-hoc fan-out.
+- `systematic-debugging` — "pass `model` explicitly" when fanning out unrelated failures.
+
+It also drops `executing-plans`, `dispatching-parallel-agents` and `receiving-code-review`. Their
+useful rules moved into `systematic-debugging` (parallel triage) and the SDD implementer prompt
+(check a review finding before fixing it).
 
 Our exact customization is always `git log upstream/main..main` (a fork with cache edits would drift
 invisibly — this keeps it version-controlled and measurable).

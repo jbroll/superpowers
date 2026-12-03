@@ -128,7 +128,10 @@ Subagent (general-purpose):
     ## After Review Findings
 
     If the task review finds issues, you will be resumed with the findings.
-    Fix them, re-run the tests that cover the amended code, and append a fix
+    Check each one against the code before changing anything. A finding that
+    is wrong for this codebase, or asks for code nothing calls, gets no
+    change: say why in the fix report, with the evidence, and report
+    DONE_WITH_CONCERNS. Fix the rest, re-run the tests that cover the amended code, and append a fix
     report to your report file: what you changed, the covering tests you
     ran, the command, and the output. Reviewers will not re-run tests for
     you — your report is the test evidence. Then reply with the same short
